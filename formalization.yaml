@@ -1,0 +1,150 @@
+version: "v0.4"
+project:
+  name: "Characterizing homogeneous cones by random orders on one interval: a conjecture of Kaneko"
+  description: >-
+    A closed convex cone K with nonempty interior that contains no line orders a
+    real space of finite positive dimension: x < y if y - x is an interior point of K.
+    Independent uniform points in an open interval of this order form a random
+    partial order. For the cone of special relativity these are random points in a
+    causal diamond of Minkowski space. The cone is homogeneous if its linear
+    automorphisms act transitively on its interior. Kaneko (2026) proved that every
+    homogeneous cone satisfies future-side factorization: conditionally on one point
+    being below all the others, the order of the other points has the unconditioned
+    law. He conjectured the converse. This project proves the conjecture, and shows
+    that factorization for infinitely many numbers of points is enough. The proof
+    rests on two theorems about arbitrary cones, possibly of different dimensions.
+    First, if the random orders of two intervals have the same law for every number of
+    points, then the dimensions are equal and an affine bijection maps one interval
+    onto the other, and its linear part maps one cone onto the other. Second, every bijection between open
+    intervals that preserves the order in both directions and multiplies the volumes
+    of intervals by a constant is affine. It follows that a cone is homogeneous if and
+    only if the random orders of all its open intervals have the same law. The version
+    of the main theorem in which one point is above all the others is also proved.
+  authors:
+    - name: "Benoit Vignali"
+      orcid: "0009-0007-3541-4077"
+  responsible_maintainers:
+    - name: "Benoit Vignali"
+      orcid: "0009-0007-3541-4077"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG", "math.PR"]
+  msc2020: ["52A20", "60C05", "06A06", "52A40"]
+
+sources:
+  - title: "Characterizing homogeneous cones by random orders on one interval"
+    authors: ["Benoit Vignali"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25661483"
+    location: "Theorems 1.3, 1.4 and 1.5, Corollary 1.6, Remark 5.1, Proposition 5.2"
+    relationship: formalizes
+    note: "The article gives the proofs and the earlier work, summarized in README.md."
+  - title: "Box-space sprinklings, sequential growth and the Lorentz cone"
+    authors: ["Shigeo Kaneko"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.23146498"
+    location: "Definition 1, Proposition 1 and Conjecture 1; strategy on p. 12"
+    relationship: adapts
+    note: >-
+      Source of the definition of factorization, of the implication from homogeneity
+      to factorization (part of Proposition 1, formalized here), of the conjecture
+      (proved here), and of the general strategy of the proof. The statement of
+      Proposition 1 on box-spaces is not formalized.
+related_formalizations:
+  - title: "Tau Ceti"
+    id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: "Provides the Brunn-Minkowski inequality for convex bodies and its equality case."
+
+status:
+  scope: >-
+    Six theorems: Conjecture 1 of Kaneko, the equivalences of Theorem 1.3 and their
+    past-side version (Remark 5.1), Theorems 1.4 and 1.5, and Corollary 1.6. Not covered: Section 6 of
+    the article (the cone over a square, with Proposition 6.1 and its computations).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent wrote the proofs of the article and the Lean proofs, compiled them
+        against Mathlib and Tau Ceti, and ran the axiom check and Comparator with
+        independent kernels.
+    - method: other
+      models: ["ChatGPT (OpenAI)"]
+      tool_setup: "Checked the proofs of the article and the fidelity of the statements, except those of Proposition 5.2, which were added later."
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics, the Lean development and the documentation were produced by the
+    AI systems under the author's direction.
+
+fidelity:
+  divergences: >-
+    The space is any finite-dimensional real inner product space with its Lebesgue
+    measure, which includes R^m; the hypothesis finrank != 0 is m >= 1. Indices start
+    at 0. The law of the random order of n points is given by the probabilities of all
+    strict partial orders on n labels. The constant c_n is a nonnegative real number;
+    the article allows a real number, and it is then nonnegative. In
+    affine_of_order_isomorphism the constant is any real number and the relation
+    x' < y' is not assumed; both facts needed (a positive constant and x' < y')
+    follow from the other hypotheses. The bijection between the intervals is given by a
+    function on the whole space; the hypotheses and the conclusion only concern its
+    restriction to the first interval. kaneko_conjecture also covers dimension 0, where
+    homogeneity is automatic and the sampled relation is not a strict order. Equality of
+    laws includes the trivial rank n = 0. The point added above the others has label 0,
+    whereas Kaneko gives it the last label; the law is exchangeable, so this does not
+    matter. No other divergence is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude (Anthropic), in sessions that had not written the proofs", "ChatGPT (OpenAI)"]
+  notes: >-
+    An AI system compared the statements of the library and the definitions with the
+    article. In a second session, an AI system compared the statements of
+    Challenge.lean with the article and with the conjecture of Kaneko. An AI system of
+    another provider then did the same comparison. The remarks, which concerned the
+    documentation only, were applied. The two statements of Proposition 5.2 were added
+    afterwards and compared with the article by Claude only. No human specialist has reviewed the work.
+
+alignment:
+  namespace: Kaneko
+  statements:
+    - source: "Conjecture 1.2 (Conjecture 1 of Kaneko)"
+      lean: Kaneko.kaneko_conjecture
+      module: Solution
+      status: "proved"
+    - source: "Theorem 1.3"
+      lean: Kaneko.homogeneous_tfae_factor
+      module: Solution
+      status: "proved"
+    - source: "Past-side version of Theorem 1.3 (Remark 5.1)"
+      lean: Kaneko.homogeneous_tfae_pastFactor
+      module: Solution
+      status: "proved"
+    - source: "Theorem 1.4"
+      lean: Kaneko.affineEquiv_of_same_law
+      module: Solution
+      status: "proved"
+    - source: "Theorem 1.5"
+      lean: Kaneko.affine_of_order_isomorphism
+      module: Solution
+      status: "proved"
+    - source: "Corollary 1.6"
+      lean: Kaneko.homogeneous_iff_intervals_same_law
+      module: Solution
+      status: "proved"
+    - source: "Proposition 5.2, first sentence"
+      lean: Kaneko.factor_threshold
+      module: Solution
+      status: "proved"
+    - source: "Proposition 5.2, second sentence"
+      lean: Kaneko.not_factor_of_law_ne
+      module: Solution
+      status: "proved"
+
+acknowledgements: "Lean 4, Mathlib and Tau Ceti."

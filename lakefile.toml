@@ -1,0 +1,19 @@
+name = "homogeneous-cones-factorization-lean"
+version = "0.1.0"
+defaultTargets = ["Kaneko", "Challenge", "Solution"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "6b499472c3d0a85cfd01265ba898e62e04b82f77"
+
+[[lean_lib]]
+name = "Kaneko"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

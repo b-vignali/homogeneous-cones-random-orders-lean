@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kaneko.kaneko_conjecture",
+    "Kaneko.homogeneous_tfae_factor",
+    "Kaneko.homogeneous_tfae_pastFactor",
+    "Kaneko.affineEquiv_of_same_law",
+    "Kaneko.affine_of_order_isomorphism",
+    "Kaneko.homogeneous_iff_intervals_same_law",
+    "Kaneko.not_factor_of_law_ne",
+    "Kaneko.factor_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
