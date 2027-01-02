@@ -1,6 +1,6 @@
 # Characterizing homogeneous cones by random orders on one interval
 
-[**Paper on Zenodo**](https://doi.org/10.5281/zenodo.25661483) · [Lean statements](#the-theorems) · [Check the proofs](#check-it) · [How to cite](CITATION.cff)
+[**Paper on Zenodo**](https://doi.org/10.5281/zenodo.25661483) · [Lean statements](#the-theorems) · [Check the proofs](#check-it) · [BibTeX](https://b-vignali.github.io/homogeneous-cones.html#cite) · [All papers](https://b-vignali.github.io/)
 
 This Lean 4 project proves Conjecture 1 of S. Kaneko, *Box-space sprinklings, sequential growth and the Lorentz cone* (2026), [doi:10.5281/zenodo.23146498](https://doi.org/10.5281/zenodo.23146498). It accompanies B. Vignali, *Characterizing homogeneous cones by random orders on one interval* (2026), [doi:10.5281/zenodo.25661483](https://doi.org/10.5281/zenodo.25661483). Theorem numbers below are those of this article.
 
